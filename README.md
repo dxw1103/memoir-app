@@ -1,17 +1,67 @@
-# memoir_app
+# 我的回忆录
 
-A new Flutter project.
+**陪父母聊聊过去，把那些值得珍藏的故事写下来。**
 
-## Getting Started
+小时候住过的老房子、第一次离开家时的心情、父母年轻时经历过的事，往往都藏在日常聊天里。我们想做一个简单的工具，让长辈不用先学会写作，也能慢慢讲述自己的一生。
 
-This project is a starting point for a Flutter application.
+「我的回忆录」是一款面向 Android 的 Flutter 应用。它用温和的采访式对话，引导长辈从记得的小事说起，再将对话整理成回忆录章节。它最初是为一位母亲准备的个人项目，现在分享出来，希望能帮助更多家庭留住自己的故事。
 
-A few resources to get you started if this is your first Flutter project:
+如果这个项目对你有帮助，欢迎点一个 **Star**，也欢迎分享给想为家人记录故事的朋友。
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## 它能做什么
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **像聊天一样讲故事**：AI 会根据讲述的细节继续提问，尽量一次只问一个容易回答的问题。
+- **从人生章节开始**：围绕童年、求学、工作、成家、养育、退休和家族亲人等八个主题慢慢聊。
+- **语音或打字输入**：点击语音后，说的话会转换成文字放在输入框中；确认和修改后再发送。语音识别依赖手机系统服务，识别效果和持续时间因设备、网络而异。
+- **听 AI 读问题**：可以在设置中开启朗读、调整语速，也可以点击 AI 的消息朗读。
+- **把聊天整理成文章**：一个章节聊过至少五次后，可以请 AI 根据记录生成初稿、继续写作、复制或导出文本。初稿需要家人一起核对事实。
+- **修改聊天记录**：长按单句可以修改或删除；长按自己的回答还可以选择重新录入。章节也可以清空，操作前请留意确认提示。
+- **备份与恢复**：聊天和成稿保存在手机本地，可导出备份文件，之后在应用中恢复。恢复会覆盖当前记录。
+- **可选家人备份**：如自行部署兼容的备份服务，可在设置中填写地址和口令，让应用尝试自动上传聊天与成稿。服务端代码未包含在本仓库中。
+
+## 怎么开始使用
+
+本仓库目前提供**源代码**，尚未提供可直接下载的正式安装包或应用商店版本。运行需要 Android 手机、Flutter 开发环境，以及自行申请的 Kimi API Key；API 调用可能产生费用，请以服务商实际收费为准。
+
+1. 从 [Kimi 开放平台](https://platform.moonshot.cn/)创建 API Key，妥善保管，不要提交到 GitHub。
+2. 在手机上安装并打开自行构建的 App，进入设置，填入 API Key。默认接口地址为 `https://api.moonshot.cn/v1`，默认模型为 `kimi-k2.6`；模型可用性和费用请以服务商当前信息为准。
+3. 返回目录，选择一章开始聊天。可以打字，也可以点击“语音”；首次使用时按手机提示允许麦克风权限。
+4. 聊完后整理成文，和家人一起核对、修改并保存。
+5. 定期使用首页的“导出备份”，把文件保存在安全的位置。
+
+## 开发与运行
+
+准备 Flutter SDK、Android SDK、JDK 17 和已开启 USB 调试的 Android 手机。项目目前以 Android 为目标，其他平台未在本仓库提供完整工程。
+
+```bash
+git clone https://github.com/dxw1103/memoir-app.git
+cd memoir-app
+flutter doctor
+flutter pub get
+flutter devices
+flutter run
+```
+
+Android 构建只配置了 `arm64-v8a` 架构。如果下载依赖遇到网络问题，可按 Flutter 和 Android 工具链的官方说明配置可用镜像。Release 构建当前使用调试签名，**不能直接用于应用商店发布**；正式发布需要自行配置签名并完成测试。
+
+## 数据与隐私
+
+回忆录可能包含家庭成员的姓名、经历和其他私人信息，请在征得讲述者同意后记录和分享。
+
+- 聊天记录、成稿及设置保存在设备本地；请保护手机和导出的备份文件。
+- 使用 AI 对话或生成文章时，相关对话内容会发送给所配置的模型服务商。语音识别也可能由手机系统提供商处理，请查看相应服务的隐私政策。
+- 家人备份是可选功能，配置后会向指定服务器上传聊天记录和成稿。同步可能因网络或服务状态失败；每天首次打开 App 会尝试补传，不保证应用关闭后后台定时同步。
+- 备份地址请使用可信服务并做好访问控制；明文 HTTP 不能保护传输内容和口令，外网使用前应配置 HTTPS。
+- 恢复备份会覆盖手机上现有的聊天记录与成稿，请先导出留存。
+
+## 当前状态与参与
+
+这是一个持续完善中的个人项目，不是商业发行版。AI 生成内容可能不准确，也可能遗漏细节，请不要把初稿直接当作经过核实的传记。
+
+欢迎通过 [Issues](https://github.com/dxw1103/memoir-app/issues) 分享使用体验、提出建议或报告问题；提交问题前请删除 API Key、口令以及家人的私人信息。也欢迎提交 Pull Request，一起改善适老体验、语音识别、备份可靠性和文档。
+
+项目目前尚未指定开源许可证；在获得明确授权前，请不要假定可以自由复制、修改或分发代码。
+
+---
+
+**故事不必一次讲完。先从一句“您还记得吗？”开始。**
